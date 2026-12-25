@@ -1,0 +1,196 @@
+@model IEnumerable<_88223020281_TranAnhKiet.Models.Movie>
+@using _88223020281_TranAnhKiet.Models
+
+@{
+    ViewData["Title"] = "Danh sách Phim";
+    var genres = ViewBag.Genres as List<Genre> ?? new List<Genre>();
+    string searchString = ViewBag.SearchString as string;
+    int? selectedGenreId = ViewBag.SelectedGenreId as int?;
+    string sortOrder = ViewBag.SortOrder as string;
+    int totalAllMovies = ViewBag.TotalAllMovies is int count ? count : Model.Count();
+}
+
+<section class="kd-hero mb-4">
+    <div class="kd-hero-content row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="kd-eyebrow mb-3">
+                <span class="kd-eyebrow-dot"></span>
+                KietCinema · MvcMovie Official Store
+            </span>
+            <h2 class="display-6 fw-bold text-white mb-2">88223020281 – Trần Anh Kiệt</h2>
+            <p class="text-secondary mb-4 fs-6" style="max-width: 640px;">
+                Cửa hàng phim trực tuyến ASP.NET Core MVC (.NET 10): khám phá tuyển tập phim Khoa học viễn tưởng, Hành động – Phiêu lưu, Hoạt hình và Trinh thám với poster độ nét cao, đặt mua nhanh chóng qua giỏ hàng Session.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-kd-primary px-4 py-2" asp-action="Create">+ Thêm phim mới</a>
+                <a class="btn btn-kd-outline px-4 py-2" asp-controller="Genres" asp-action="Index">Quản lý thể loại</a>
+                <a class="btn btn-kd-ghost px-3 py-2" asp-action="Cart">Xem giỏ hàng</a>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="d-flex justify-content-lg-end gap-2">
+                <div class="kd-stat-chip">
+                    <div class="kd-stat-value text-info">@totalAllMovies</div>
+                    <div class="kd-stat-label">Bộ phim</div>
+                </div>
+                <div class="kd-stat-chip">
+                    <div class="kd-stat-value text-info">@genres.Count</div>
+                    <div class="kd-stat-label">Thể loại</div>
+                </div>
+                <div class="kd-stat-chip">
+                    <div class="kd-stat-value">4K</div>
+                    <div class="kd-stat-label">Bản quyền</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="kd-panel p-3 p-md-4 mb-4">
+    <form method="get" asp-action="Index" class="row g-3 align-items-end">
+        <div class="col-12 col-md-5">
+            <label for="searchString" class="form-label small text-uppercase text-info">Tìm kiếm phim</label>
+            <input type="text" id="searchString" name="searchString" value="@searchString"
+                   class="form-control" placeholder="Nhập tên phim, nội dung tóm tắt hoặc thể loại..." />
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="genreId" class="form-label small text-uppercase text-info">Thể loại</label>
+            <select id="genreId" name="genreId" class="form-select">
+                <option value="">Tất cả thể loại</option>
+                @foreach (var g in genres)
+                {
+                    if (selectedGenreId == g.ID)
+                    {
+                        <option value="@g.ID" selected="selected">@g.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@g.ID">@g.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label for="sortOrder" class="form-label small text-uppercase text-info">Sắp xếp</label>
+            <select id="sortOrder" name="sortOrder" class="form-select">
+                <option value="" selected="@(string.IsNullOrEmpty(sortOrder))">Mặc định</option>
+                <option value="price_asc" selected="@(sortOrder == "price_asc")">Giá tăng dần</option>
+                <option value="price_desc" selected="@(sortOrder == "price_desc")">Giá giảm dần</option>
+                <option value="rated_desc" selected="@(sortOrder == "rated_desc")">Xếp hạng cao</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-kd-primary w-100" style="height: 40px;">Lọc phim</button>
+            @if (!string.IsNullOrWhiteSpace(searchString) || selectedGenreId.HasValue || !string.IsNullOrEmpty(sortOrder))
+            {
+                <a asp-action="Index" class="btn btn-kd-ghost d-inline-flex align-items-center" style="height: 40px;" title="Đặt lại bộ lọc">Xóa</a>
+            }
+        </div>
+    </form>
+
+    @if (genres.Any())
+    {
+        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top kd-divider">
+            <a asp-action="Index" asp-route-searchString="@searchString" asp-route-sortOrder="@sortOrder"
+               class="kd-filter-chip @(selectedGenreId == null ? "active" : "")">
+                Tất cả (@totalAllMovies)
+            </a>
+            @foreach (var g in genres)
+            {
+                <a asp-action="Index" asp-route-genreId="@g.ID" asp-route-searchString="@searchString" asp-route-sortOrder="@sortOrder"
+                   class="kd-filter-chip @(selectedGenreId == g.ID ? "active" : "")">
+                    @g.Name
+                </a>
+            }
+        </div>
+    }
+</section>
+
+@if (!Model.Any())
+{
+    <div class="kd-panel p-5 text-center">
+        <h4 class="text-white fw-bold mb-2">Không tìm thấy phim phù hợp</h4>
+        <p class="text-secondary mb-4">
+            Thử thay đổi từ khóa tìm kiếm, đặt lại bộ lọc hoặc thêm mới một bộ phim vào cửa hàng.
+        </p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a class="btn btn-kd-outline" asp-action="Index">Xem tất cả phim</a>
+            <a class="btn btn-kd-primary" asp-action="Create">+ Thêm phim mới</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h5 fw-bold text-white mb-0">
+            Kho phim đang phát hành
+            <span class="text-info fw-semibold ms-1">(@Model.Count() phim)</span>
+        </h3>
+        <span class="small text-secondary d-none d-sm-inline">ASP.NET Core MVC (.NET 10) · SQL Server Somee</span>
+    </div>
+
+    <div class="container px-0">
+        <div class="row grid-demo g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-12 col-sm-6 col-md-4 mb-2">
+                    <article class="card h-100 kd-product-card">
+                        <a asp-action="Details" asp-route-id="@item.ID" class="kd-poster-media d-block">
+                            <img src="@(string.IsNullOrEmpty(item.PicturePath) ? "/images/no-image.jpg" : item.PicturePath)"
+                                 alt="@item.Title"
+                                 onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+                        </a>
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                <span class="kd-category-badge">
+                                    @(item.GenreObj != null ? item.GenreObj.Name : $"Thể loại #{item.Genre}")
+                                </span>
+                                <span class="kd-rating-badge">
+                                    ★ @Html.DisplayFor(modelItem => item.Rated) / 5
+                                </span>
+                            </div>
+
+                            <h4 class="mb-2">
+                                <a asp-action="Details" asp-route-id="@item.ID" class="kd-product-title">
+                                    @Html.DisplayFor(modelItem => item.Title)
+                                </a>
+                            </h4>
+
+                            <p class="kd-product-summary flex-grow-1 mb-3">
+                                <span class="text-light fw-semibold">@Html.DisplayNameFor(model => model.Summary):</span>
+                                @Html.DisplayFor(modelItem => item.Summary)
+                            </p>
+
+                            <div class="small text-secondary mb-3 border-top pt-2 kd-divider">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>@Html.DisplayNameFor(model => model.ReleaseDate):</span>
+                                    <strong class="text-light">@item.ReleaseDate.ToString("dd/MM/yyyy")</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>@Html.DisplayNameFor(model => model.Genre):</span>
+                                    <strong class="text-info">@Html.DisplayFor(modelItem => item.GenreObj.Name)</strong>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <div class="small text-secondary">@Html.DisplayNameFor(model => model.Price)</div>
+                                    <div class="kd-price">@item.Price.ToString("N0") đ</div>
+                                </div>
+                                <a class="btn btn-kd-primary px-4 py-2" asp-action="AddToCart" asp-route-id="@item.ID">
+                                    Mua
+                                </a>
+                            </div>
+
+                            <div class="d-flex justify-content-between gap-2 pt-2 border-top kd-divider">
+                                <a class="btn btn-sm btn-kd-ghost flex-fill" asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                                <a class="btn btn-sm btn-kd-ghost flex-fill" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                                <a class="btn btn-sm btn-outline-danger flex-fill" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+}

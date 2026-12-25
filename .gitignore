@@ -1,0 +1,18 @@
+## Ignore Visual Studio / VS Code temporary files, build results, and publish folders
+.vs/
+.vscode/*.log
+**/[Bb]in/
+**/[Oo]bj/
+**/publish/
+**/*.zip
+**/*.user
+**/*.suo
+*.db
+*.db-shm
+*.db-wal
+
+## Protect sensitive configuration files (Somee SQL Server & Gmail App Password)
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Production.json
+!**/appsettings.example.json

@@ -1,0 +1,16 @@
+@model _88223020281_TranAnhKiet.Models.HoaDon
+
+@{
+    var totalItems = Model?.ChiTietHoaDons?.Sum(x => x.SoLuong) ?? 0;
+    var totalPrice = Model?.TongTien ?? 0m;
+}
+
+<div class="kd-cart-pill ms-xl-2">
+    <a asp-controller="Movies" asp-action="Cart" class="text-decoration-none text-light d-inline-flex align-items-center gap-1">
+        <b>Giỏ hàng của bạn:</b>
+        <span class="kd-cart-badge">@totalItems</span>
+        <span>sản phẩm,</span>
+        <span class="kd-cart-total">@totalPrice.ToString("N0") đ</span>
+    </a>
+    <a class="btn btn-kd-primary btn-sm px-2 py-1" asp-controller="Movies" asp-action="Checkout">Checkout</a>
+</div>

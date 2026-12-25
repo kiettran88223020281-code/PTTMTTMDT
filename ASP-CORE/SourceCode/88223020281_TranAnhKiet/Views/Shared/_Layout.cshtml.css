@@ -1,0 +1,19 @@
+﻿/* Scoped styles for KietDesk Studio layout */
+a.navbar-brand {
+  white-space: normal;
+  text-align: left;
+  word-break: keep-all;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: #0ea5e9;
+  border-color: #38bdf8;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  color: #ffffff;
+  background-color: #0ea5e9;
+  border-color: #38bdf8;
+}

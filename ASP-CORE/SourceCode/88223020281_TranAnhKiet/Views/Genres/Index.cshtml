@@ -1,0 +1,66 @@
+@model IEnumerable<_88223020281_TranAnhKiet.Models.Genre>
+
+@{
+    ViewData["Title"] = "Thể loại Phim (Genres)";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <span class="kd-eyebrow mb-2">KietCinema · Movie Genres</span>
+        <h2 class="fw-bold text-white mb-0">Quản lý Thể loại Phim (Genres)</h2>
+        <p class="text-secondary small mb-0 mt-1">Tạo ít nhất 1 thể loại phim trước khi thêm mới phim để sử dụng Mã ID cho trường Thể loại.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-kd-primary px-4" asp-action="Create">+ Create New</a>
+        <a class="btn btn-kd-outline" asp-controller="Movies" asp-action="Index">Về danh sách phim</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="kd-panel p-5 text-center">
+        <h4 class="text-white fw-bold mb-2">Chưa có thể loại phim nào</h4>
+        <p class="text-secondary mb-4">Hãy thêm ít nhất 3 thể loại phim (VD: Khoa học viễn tưởng, Hành động, Hoạt hình).</p>
+        <a class="btn btn-kd-primary px-4" asp-action="Create">+ Tạo thể loại đầu tiên</a>
+    </div>
+}
+else
+{
+    <div class="kd-panel overflow-hidden">
+        <div class="table-responsive">
+            <table class="table kd-table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th style="width: 110px;">Mã ID</th>
+                        <th>@Html.DisplayNameFor(model => model.Name)</th>
+                        <th class="text-center" style="width: 160px;">Số lượng phim</th>
+                        <th class="text-end" style="width: 260px;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-dark border border-info-subtle text-info px-3 py-2">#@item.ID</span>
+                            </td>
+                            <td class="fw-semibold text-white">
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td class="text-center">
+                                <span class="kd-category-badge">@(item.Movies?.Count ?? 0) phim</span>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a class="btn btn-sm btn-kd-ghost" asp-action="Details" asp-route-id="@item.ID">Chi tiết</a>
+                                    <a class="btn btn-sm btn-kd-outline" asp-action="Edit" asp-route-id="@item.ID">Sửa</a>
+                                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.ID">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

@@ -1,0 +1,71 @@
+@model _88223020281_TranAnhKiet.Models.Movie
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a asp-action="Index" class="text-info text-decoration-none">Danh sách phim</a></li>
+        <li class="breadcrumb-item text-secondary">@(Model.GenreObj?.Name ?? $"Thể loại #{Model.Genre}")</li>
+        <li class="breadcrumb-item active text-light" aria-current="page">@Model.Title</li>
+    </ol>
+</nav>
+
+<div class="kd-panel p-4 p-md-5">
+    <div class="row g-4 align-items-start">
+        <div class="col-md-5 col-lg-4">
+            <div class="rounded-4 overflow-hidden border kd-divider" style="background: #090e18;">
+                <img src="@(string.IsNullOrEmpty(Model.PicturePath) ? "/images/no-image.jpg" : Model.PicturePath)"
+                     alt="@Model.Title"
+                     class="img-fluid w-100"
+                     style="aspect-ratio: 2 / 3; object-fit: cover;"
+                     onerror="this.onerror=null;this.src='/images/no-image.jpg';" />
+            </div>
+        </div>
+
+        <div class="col-md-7 col-lg-8 d-flex flex-column">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="kd-category-badge">@(Model.GenreObj?.Name ?? $"Thể loại #{Model.Genre}")</span>
+                <span class="kd-rating-badge">★ @Model.Rated.ToString("0.0") / 5.0</span>
+                <span class="badge bg-dark border border-info-subtle text-info">Mã phim #@Model.ID</span>
+            </div>
+
+            <h1 class="h2 fw-bold text-white mb-3">@Model.Title</h1>
+
+            <div class="p-3 rounded-3 mb-4 border kd-divider" style="background: rgba(14, 165, 233, 0.08);">
+                <div class="small text-secondary text-uppercase">Giá bán bản quyền / đĩa phim</div>
+                <div class="display-6 fw-bold text-info mb-0">@Model.Price.ToString("N0") đ</div>
+            </div>
+
+            <div class="mb-4">
+                <h2 class="h6 text-uppercase text-info fw-bold mb-2">Tóm tắt nội dung phim</h2>
+                <p class="text-secondary lh-lg mb-0">@Model.Summary</p>
+            </div>
+
+            <div class="row g-2 mb-4 small">
+                <div class="col-6">
+                    <div class="p-3 rounded-3 border kd-divider" style="background: rgba(7, 11, 18, 0.55);">
+                        <div class="text-secondary">@Html.DisplayNameFor(model => model.ReleaseDate)</div>
+                        <div class="fw-semibold text-white mt-1">@Model.ReleaseDate.ToString("dd/MM/yyyy")</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 rounded-3 border kd-divider" style="background: rgba(7, 11, 18, 0.55);">
+                        <div class="text-secondary">Thể loại (Mã #@Model.Genre)</div>
+                        <div class="fw-semibold text-white mt-1">@(Model.GenreObj?.Name ?? Model.Genre)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-auto pt-3 border-top kd-divider">
+                <a class="btn btn-kd-primary px-4 py-2 flex-grow-1" asp-action="AddToCart" asp-route-id="@Model.ID">
+                    Mua phim này
+                </a>
+                <a class="btn btn-kd-outline px-3 py-2" asp-action="Edit" asp-route-id="@Model.ID">Sửa</a>
+                <a class="btn btn-outline-danger px-3 py-2" asp-action="Delete" asp-route-id="@Model.ID">Xóa</a>
+                <a class="btn btn-kd-ghost px-3 py-2" asp-action="Index">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
